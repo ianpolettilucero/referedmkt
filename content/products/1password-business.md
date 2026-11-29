@@ -11,7 +11,7 @@ pricing_model: monthly
 featured: true
 meta_title: "1Password Business: Gestor de Contraseñas Empresarial Líder"
 meta_description: El estándar de facto en password management empresarial. Secret Key + Master Password, SSO, Developer Tools y la mejor UX del mercado. Reseña completa de 1Password Business.
-updated: 2026-04-20
+updated: 2026-11-29
 features:
   - Arquitectura única Secret Key + Master Password
   - Bóvedas compartidas con permisos granulares por grupo y usuario
@@ -29,7 +29,7 @@ features:
   - Almacenamiento y uso de claves SSH desde la bóveda
 pros:
   - Mejor experiencia de usuario del mercado empresarial
-  - Arquitectura Secret Key única, nunca sufrió brecha significativa
+  - Arquitectura Secret Key: en el incidente de noviembre de 2026 las bóvedas no quedaron expuestas
   - Adopción real muy alta entre los empleados
   - Developer Tools potentes para equipos DevOps y SRE
   - Excelente integración con identidad corporativa (Okta, Azure AD)
@@ -101,7 +101,7 @@ La **Secret Key** es una cadena de 128 bits aleatorios que se genera localmente 
 
 > La consecuencia práctica: incluso si los servidores de 1Password fueran completamente comprometidos y un atacante obtuviera todas las bóvedas cifradas, **seguiría necesitando la Secret Key de cada usuario** para poder descifrar algo. Y la Secret Key nunca estuvo ahí para robar.
 
-Esta arquitectura fue auditada por criptógrafos independientes y es una de las razones por las que 1Password **nunca sufrió una brecha de datos significativa**, a diferencia de competidores como LastPass.
+Esta arquitectura fue auditada por criptógrafos independientes, y en noviembre de 2026 se puso a prueba: un atacante entró a sistemas internos de 1Password por la cuenta de GitHub de un empleado y se llevó nombres, correos y metadatos de cuentas de una parte de los clientes, pero según la empresa **no accedió a ninguna bóveda ni a las claves que las protegen**. El detalle está en [la nota sobre el incidente](/noticia/1password-hackeo-github-datos-cuentas-no-bovedas).
 
 ---
 
