@@ -8,7 +8,7 @@ status: published
 category: fundamentos-y-educacion
 author: ian-poletti-lucero
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 products: []
 meta_title: "NSA y criptografía poscuántica: qué cambia"
 meta_description: "La NSA pidió acelerar la migración a criptografía poscuántica por hallazgos de IA que no detalló. Qué se sabe, qué no y qué revisar en tu empresa."
@@ -26,6 +26,8 @@ El mismo día, la Oficina del Director Nacional de Ciberseguridad, la NSA y CISA
 | ¿Es una amenaza inmediata? | No, según el gobierno de Estados Unidos | Declaración conjunta |
 | ¿A quién obliga el pedido de la NSA? | A los sistemas de seguridad nacional de Estados Unidos y sus proveedores | NSA |
 | ¿Qué piden las ocho empresas? | Migrar a los estándares de NIST lo antes posible | Declaración de la industria |
+
+**Actualización del 4 de diciembre:** el CTO del NCSC británico, Ollie Whitehouse, dijo a periodistas el 3 de diciembre, según [The Record](https://therecord.media/uk-cryptography-cyber-encryption), que el descubrimiento es *"new"* y *"valid"*, que afecta a *"other algorithms in use"* y que es distinto de los papers de Anthropic. También dijo que *"there is no immediate threat"*. Ese mismo día, [Mozilla](https://blog.mozilla.org/en/mozilla/post-quantum-transition/) escribió que entiende que hubo *"a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem"*, y Google Chrome anunció que desde el 15 de marzo de 2027 dejará de confiar en las autoridades certificantes con clave P-256. Qué cambia eso para los sitios web está en [la nota sobre Chrome y los certificados P-256](/noticia/chrome-p-256-certificados-ca-15-marzo-2027).
 
 ## ¿Qué anunciaron la NSA y CISA sobre la criptografía y la IA?
 
@@ -76,12 +78,12 @@ La declaración conjunta recuerda que Estados Unidos ya había firmado en junio 
 
 ## ¿El aviso de la NSA tiene que ver con los papers de Anthropic sobre ML-KEM?
 
-No se sabe. 2 días antes del aviso, el 30 de noviembre, Anthropic, una de las ocho firmantes, [publicó cuatro papers](https://github.com/anthropics/formal-math/tree/main/lattices) con resultados matemáticos sobre criptografía basada en retículos, la familia en la que se apoyan ML-KEM, para intercambiar claves, y ML-DSA, para firmar. Ninguna de las dos declaraciones oficiales dice si se refiere a esos trabajos.
+Según el NCSC británico, no: la actualización de arriba tiene el detalle. 2 días antes del aviso, el 30 de noviembre, Anthropic, una de las ocho firmantes, [publicó cuatro papers](https://github.com/anthropics/formal-math/tree/main/lattices) con resultados matemáticos sobre criptografía basada en retículos, la familia en la que se apoyan ML-KEM, para intercambiar claves, y ML-DSA, para firmar. Ninguna de las dos declaraciones del gobierno de Estados Unidos dice si se refiere a esos trabajos.
 
 Lo que sí está evaluado son los papers. El principal describe un algoritmo cuántico contra ciertos problemas de retículos modulares. El [Grupo de Revisión de Incidentes Criptográficos](https://cirg.org/statements/1/) (CIRG), un grupo de criptógrafos que recibió los resultados el 16 de noviembre y tuvo 14 días para revisarlos antes de la publicación, concluyó que contra ML-KEM y ML-DSA el ataque *"requires vastly more computation than the best previously known attacks"*, que ya estaban fuera de alcance, y que su escala es *"galactic"*. Además necesita una computadora cuántica de gran escala. El grupo también recoge que, según Anthropic, no hubo mejoras en los ataques clásicos, los que corren en computadoras comunes, contra ningún sistema de retículos de uso masivo.
 
 ```svg
-<svg viewBox="0 0 680 366" role="img" aria-label="Dos anuncios distintos que conviene no mezclar. Primero, lo que anunció el gobierno de Estados Unidos el 2 de diciembre de 2026: empresas de IA revelaron descubrimientos que afectan a parte de la criptografía en uso; no dijo cuáles son, qué algoritmos afectan ni qué empresas los revelaron; según la Oficina del Director Nacional de Ciberseguridad, la NSA y CISA, no son una amenaza inmediata ni generalizada; y la NSA pide acelerar ya la migración en los sistemas de seguridad nacional. Segundo, lo que publicó Anthropic el 30 de noviembre: un algoritmo cuántico contra problemas de retículos modulares, la base matemática de ML-KEM y ML-DSA; según el CIRG, necesita una computadora cuántica de gran escala y un costo que llama galáctico; y según el NCSC británico y Cloudflare, no afecta a los estándares desplegados. Las declaraciones oficiales no dicen si se refieren a esos papers. La marca roja señala el anuncio del gobierno, el que deja preguntas abiertas.">
+<svg viewBox="0 0 680 366" role="img" aria-label="Dos anuncios distintos que conviene no mezclar. Primero, lo que anunció el gobierno de Estados Unidos el 2 de diciembre de 2026: empresas de IA revelaron descubrimientos que afectan a parte de la criptografía en uso; no dijo cuáles son, qué algoritmos afectan ni qué empresas los revelaron; según la Oficina del Director Nacional de Ciberseguridad, la NSA y CISA, no son una amenaza inmediata ni generalizada; y la NSA pide acelerar ya la migración en los sistemas de seguridad nacional. Segundo, lo que publicó Anthropic el 30 de noviembre: un algoritmo cuántico contra problemas de retículos modulares, la base matemática de ML-KEM y ML-DSA; según el CIRG, necesita una computadora cuántica de gran escala y un costo que llama galáctico; y según el NCSC británico y Cloudflare, no afecta a los estándares desplegados. Las declaraciones del gobierno de Estados Unidos no dicen si se refieren a esos papers; el NCSC británico dijo después que son cosas distintas. La marca roja señala el anuncio del gobierno, el que deja preguntas abiertas.">
   <text x="20" y="24" class="ch-title" font-size="13" font-weight="650" fill="currentColor">Criptografía e IA: dos anuncios que conviene no mezclar</text>
   <text x="20" y="43" class="ch-sub" font-size="11" fill="currentColor" opacity="0.8">El rojo marca el anuncio que deja las preguntas abiertas.</text>
   <rect x="16" y="58" width="648" height="124" rx="8" class="ch-box-hi ch-mark" fill="none" stroke="#e23a3a" stroke-width="1.5"><title>El gobierno de EE.UU., 2 de diciembre</title></rect>
@@ -90,7 +92,7 @@ Lo que sí está evaluado son los papers. El principal describe un algoritmo cu�
   <text x="32" y="123" class="ch-label" font-size="10.5" fill="currentColor" opacity="0.8">No dijo cuáles son, qué algoritmos afectan ni qué empresas los revelaron.</text>
   <text x="32" y="142" class="ch-label" font-size="10.5" fill="currentColor" opacity="0.8">ONCD, NSA y CISA: no son una amenaza inmediata ni generalizada.</text>
   <text x="32" y="161" class="ch-label" font-size="10.5" fill="currentColor" opacity="0.8">La NSA pide acelerar ya la migración en los sistemas de seguridad nacional.</text>
-  <text x="20" y="206" class="ch-strong" font-size="11" font-weight="600" fill="currentColor">Las declaraciones oficiales no dicen si hablan de los papers de abajo.</text>
+  <text x="20" y="206" class="ch-strong" font-size="11" font-weight="600" fill="currentColor">Las declaraciones de EE.UU. no lo aclaran; el NCSC dice que son cosas distintas.</text>
   <rect x="16" y="222" width="648" height="106" rx="8" class="ch-box ch-mark" fill="none" stroke="currentColor" stroke-opacity="0.4"><title>Anthropic, 30 de noviembre</title></rect>
   <text x="32" y="246" class="ch-strong" font-size="11.5" font-weight="600" fill="currentColor">Anthropic, 30 de noviembre</text>
   <text x="32" y="268" class="ch-label" font-size="10.5" fill="currentColor" opacity="0.8">Un algoritmo cuántico contra los retículos modulares, la base de ML-KEM y ML-DSA.</text>
@@ -136,7 +138,7 @@ Para una empresa, la lección es la misma que con el software: hay que poder cam
 
 ### ¿Rompieron RSA con inteligencia artificial?
 
-No hay ninguna confirmación de eso. Las declaraciones oficiales hablan de descubrimientos que afectan a *"some cryptography currently in use"*, sin decir cuál, y aclaran que no son una amenaza inmediata ni generalizada.
+No hay ninguna confirmación de eso. Las declaraciones oficiales hablan de descubrimientos que afectan a *"some cryptography currently in use"*, sin decir cuál, y aclaran que no son una amenaza inmediata ni generalizada. Mozilla entiende que se trata de un avance en el criptoanálisis clásico de al menos un sistema de clave pública muy usado, sin decir cuál.
 
 ### ¿Los papers de Anthropic rompen ML-KEM o ML-DSA?
 
@@ -148,4 +150,4 @@ Son algoritmos diseñados para resistir ataques de computadoras cuánticas. Los 
 
 ### ¿Hay un plazo para migrar a la criptografía poscuántica?
 
-Para los sistemas de seguridad nacional de Estados Unidos, la NSA pide empezar de inmediato. Para el resto de las empresas, este aviso no fija una fecha: el plazo lo van a marcar los proveedores y los clientes que lo exijan.
+Para los sistemas de seguridad nacional de Estados Unidos, la NSA pide empezar de inmediato. Para el resto de las empresas, este aviso no fija una fecha: el plazo lo van a marcar los proveedores y los clientes que lo exijan. Para los sitios web hay una fecha concreta: Chrome dejará de confiar en las autoridades certificantes con clave P-256 desde el 15 de marzo de 2027.
