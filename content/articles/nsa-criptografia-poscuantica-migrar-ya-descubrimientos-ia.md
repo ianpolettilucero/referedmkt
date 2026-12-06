@@ -8,7 +8,7 @@ status: published
 category: fundamentos-y-educacion
 author: ian-poletti-lucero
 published: 2026-12-03
-updated: 2026-12-04
+updated: 2026-12-06
 products: []
 meta_title: "NSA y criptografía poscuántica: qué cambia"
 meta_description: "La NSA pidió acelerar la migración a criptografía poscuántica por hallazgos de IA que no detalló. Qué se sabe, qué no y qué revisar en tu empresa."
@@ -22,10 +22,12 @@ El mismo día, la Oficina del Director Nacional de Ciberseguridad, la NSA y CISA
 |---|---|---|
 | ¿Qué se descubrió? | No se dijo | NSA y declaración conjunta |
 | ¿Qué algoritmos afecta? | No se dijo: habla de *"some cryptography currently in use"* | Declaración conjunta |
-| ¿Qué empresas lo revelaron? | No se dijo | Declaración conjunta |
+| ¿Qué empresas lo revelaron? | Anthropic y OpenAI, según su declaración del 5 de diciembre | Declaración de Anthropic y OpenAI |
 | ¿Es una amenaza inmediata? | No, según el gobierno de Estados Unidos | Declaración conjunta |
 | ¿A quién obliga el pedido de la NSA? | A los sistemas de seguridad nacional de Estados Unidos y sus proveedores | NSA |
 | ¿Qué piden las ocho empresas? | Migrar a los estándares de NIST lo antes posible | Declaración de la industria |
+
+**Actualización del 6 de diciembre:** Anthropic y OpenAI confirmaron el 5 de diciembre, en [una declaración conjunta](https://www.anthropic.com/news/joint-statement-cryptography), que sus investigadores encontraron por separado, probando modelos todavía no publicados, debilidades en *"some of the cryptography that protects the internet"*, y que son los descubrimientos a los que se refirió el gobierno el 2 de diciembre. Según las dos empresas, las debilidades están en la matemática de base, no afectan a los estándares poscuánticos de NIST, no son una amenaza inmediata para el público y no tienen relación con los papers de Anthropic sobre retículos. No dijeron qué algoritmos son.
 
 **Actualización del 4 de diciembre:** el CTO del NCSC británico, Ollie Whitehouse, dijo a periodistas el 3 de diciembre, según [The Record](https://therecord.media/uk-cryptography-cyber-encryption), que el descubrimiento es *"new"* y *"valid"*, que afecta a *"other algorithms in use"* y que es distinto de los papers de Anthropic. También dijo que *"there is no immediate threat"*. Ese mismo día, [Mozilla](https://blog.mozilla.org/en/mozilla/post-quantum-transition/) escribió que entiende que hubo *"a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem"*, y Google Chrome anunció que desde el 15 de marzo de 2027 dejará de confiar en las autoridades certificantes con clave P-256. Qué cambia eso para los sitios web está en [la nota sobre Chrome y los certificados P-256](/noticia/chrome-p-256-certificados-ca-15-marzo-2027).
 

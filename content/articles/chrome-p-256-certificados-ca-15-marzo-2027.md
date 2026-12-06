@@ -8,7 +8,7 @@ status: published
 category: hostings-y-cloud
 author: ian-poletti-lucero
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 products: []
 meta_title: "Chrome y la CA P-256: qué certificados cambian"
 meta_description: "Desde el 15 de marzo de 2027, Chrome bloqueará sitios cuyo certificado venga de una CA con clave P-256. Cómo revisar la cadena y qué pedirle al proveedor."
@@ -107,7 +107,7 @@ El anuncio de Chrome no lo explica: solo habla de una *"increased urgency"* en l
 
 Desde entonces hubo dos datos más. [Mozilla](https://blog.mozilla.org/en/mozilla/post-quantum-transition/), que hace Firefox, escribió que no recibió los detalles, pero entiende que hubo *"a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem"*, es decir, con computadoras comunes y no cuánticas. Lo trata como una amenaza *"immediate but narrow"* contra blancos de alto valor y por actores con muchos recursos. Y el CTO del NCSC británico, Ollie Whitehouse, dijo a periodistas, según [The Record](https://therecord.media/uk-cryptography-cyber-encryption), que el descubrimiento es *"new"* y *"valid"*, que afecta a *"other algorithms in use"* y que es distinto de los papers sobre retículos que publicó Anthropic. También dijo que *"there is no immediate threat"* y que no espera que los delincuentes comunes puedan explotarlo.
 
-Ninguna fuente oficial dijo que el algoritmo afectado sea P-256. Mozilla lo pone en su lista de *"weaker cryptosystems"* y dice que está evaluando medidas para dejarlo en la web, sin fecha propia. Entre los navegadores, Chrome es el que puso una fecha; Mozilla todavía no.
+El 5 de diciembre, Anthropic y OpenAI confirmaron en [una declaración conjunta](https://www.anthropic.com/news/joint-statement-cryptography) que sus investigadores encontraron esas debilidades probando modelos todavía no publicados, que no afectan a los estándares poscuánticos de NIST y que no son una amenaza inmediata para el público. Tampoco dijeron qué algoritmos son. Ninguna fuente oficial dijo que el algoritmo afectado sea P-256. Mozilla lo pone en su lista de *"weaker cryptosystems"* y dice que está evaluando medidas para dejarlo en la web, sin fecha propia. Entre los navegadores, Chrome es el que puso una fecha; Mozilla todavía no.
 
 ## ¿Cómo sé si el certificado de mi sitio encadena a una CA P-256?
 
@@ -159,7 +159,7 @@ Por esta regla, no: según Let's Encrypt, sus raíces e intermedios ECDSA usan c
 
 ### ¿Rompieron P-256?
 
-Nadie lo confirmó públicamente. Mozilla entiende que hubo un avance en el criptoanálisis clásico de al menos un sistema de clave pública muy usado, sin decir cuál, y el NCSC británico dice que no hay una amenaza inmediata.
+Nadie lo confirmó públicamente. Anthropic y OpenAI, que encontraron las debilidades, no dijeron qué algoritmos son. Mozilla entiende que hubo un avance en el criptoanálisis clásico de al menos un sistema de clave pública muy usado, sin decir cuál, y el NCSC británico dice que no hay una amenaza inmediata.
 
 ### ¿Los visitantes de un sitio tienen que hacer algo?
 
