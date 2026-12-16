@@ -7,7 +7,7 @@ status: published
 category: fundamentos-y-educacion
 author: ian-poletti-lucero
 published: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-16
 products: []
 meta_title: "Ledger Taproot: actualizar y mover los fondos"
 meta_description: "Una falla de Ledger expone claves privadas de cuentas Bitcoin Taproot (bc1p) y de 7 apps más. Cómo saber si te toca y en qué orden actualizar y mover fondos."
@@ -16,6 +16,8 @@ meta_description: "Una falla de Ledger expone claves privadas de cuentas Bitcoin
 **Ledger**, el fabricante de billeteras físicas de criptomonedas, publicó el 11 de diciembre un [aviso de seguridad para Bitcoin Taproot](https://support.ledger.com/article/Ledger-security-update-Bitcoin-Taproot) que pide algo poco habitual: no solo actualizar, sino **mover los fondos**. Si enviaste bitcoin desde una cuenta Taproot, con direcciones que empiezan con `bc1p`, usando la app de Bitcoin anterior a la **2.6.0**, *"your whole account may be at risk"*. El mismo día, en [las notas de Ledger OS](https://support.ledger.com/article/360014980580-zd), sumó otras 7 apps afectadas por el mismo origen.
 
 La frase de recuperación de 24 palabras **no está afectada**. Lo que está en riesgo son las claves de las cuentas que ya firmaron transacciones con las versiones vulnerables.
+
+**Actualización del 16 de diciembre:** Ledger publicó su [informe técnico](https://www.ledger.com/blog-os-randomness-signatures-technical-report): el error estaba en una función de Ledger OS, `cx_bn_rng()`, que devolvía números cuyos 6 bits más bajos eran siempre iguales. Y un estudio académico recuperó 678 claves privadas de Bitcoin Taproot con un patrón parecido, que guardaban casi todo el dinero de las claves que encontró. Ni el estudio ni Ledger dicen que esas claves sean de dispositivos Ledger. Los detalles están más abajo.
 
 | Si tenés | Qué hacer |
 |---|---|
@@ -27,7 +29,7 @@ La frase de recuperación de 24 palabras **no está afectada**. Lo que está en 
 
 ## ¿Qué falla tienen los dispositivos Ledger y por qué expone claves privadas?
 
-Para firmar una transacción, algunos esquemas de firma necesitan un número aleatorio nuevo cada vez. Según Ledger, el chip seguro del dispositivo genera bien ese azar, pero una función de su kit de desarrollo, el código común que usan las apps para firmar, lo convertía al rango necesario de forma **apenas sesgada**. Ledger lo describe como un problema en *"a randomness API of the Ledger SDK"*.
+Para firmar una transacción, algunos esquemas de firma necesitan un número aleatorio nuevo cada vez. Según Ledger, el chip seguro del dispositivo genera bien ese azar, pero una función de su kit de desarrollo, el código común que usan las apps para firmar, lo convertía al rango necesario de forma **apenas sesgada**. Ledger lo describe como un problema en *"a randomness API of the Ledger SDK"*. En su informe técnico precisó que la función, `cx_bn_rng()`, está en Ledger OS y devolvía valores cuyos *"6 lowest bits were always 000001"*: al armar el número, dejaba en cero una parte que tendría que haber llenado con azar.
 
 Un sesgo chico parece inofensivo, pero cada firma queda publicada para siempre en la cadena de bloques. Con suficientes firmas de la misma clave, ese sesgo alcanza para calcular la clave privada. Ledger no dio un número de cuántas firmas hacen falta.
 
@@ -88,9 +90,11 @@ Los modelos con instrucciones de actualización son Nano S Plus, Nano X, Nano Ge
 
 ## ¿Ya están robando con la falla de Ledger?
 
-Hay señales, pero sin cifras firmes. Según [The Hacker News](https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html), Ledger dijo haber encontrado alrededor de 1 BTC en transacciones *"consistent with potential exploitation"*, y dos empresas externas hablan de bastante más: una cuenta cientos de direcciones Taproot vaciadas. El aviso público que disparó todo lo hizo Robert Clarke, cofundador de Satflow, que contó haber ayudado durante varios días a personas cuyas cuentas Taproot se habían vaciado. Según el mismo medio, Ledger confirmó el problema unas 11 horas después.
+Hay señales, pero sin cifras firmes. Según [The Hacker News](https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html), Ledger dijo haber encontrado alrededor de 1 BTC en transacciones *"consistent with potential exploitation"*, y dos empresas externas hablan de bastante más: una cuenta cientos de direcciones Taproot vaciadas. El aviso público que disparó todo lo hizo Robert Clarke, cofundador de Satflow, que contó haber ayudado durante varios días a personas cuyas cuentas Taproot se habían vaciado. Según la cronología del informe de Ledger, Clarke le escribió el 10 de diciembre a las 20:00, hora de Europa central, lo publicó en X a las 23:32, y Ledger emitió su primer aviso unas 11 horas después.
 
 No pudimos ver la publicación de Ledger con esas cifras, y la cadena de bloques no muestra qué dispositivo firmó cada transacción: los conteos externos se basan en patrones de retiro y en reportes de los dueños. Lo que sí está confirmado en las páginas de Ledger es la indicación de mover los fondos *"today"*.
+
+El 11 de diciembre, seis investigadores de instituciones alemanas publicaron [un estudio](https://arxiv.org/abs/2612.18307), aceptado en la conferencia NDSS 2027, que analizó más de 10.000 millones de firmas digitales. Recuperaron 410.566 claves privadas que guardaban unos 6,6 millones de dólares, casi todo en **678 claves de Bitcoin Taproot**, con el 98% de los fondos. Según The Hacker News, los números de un solo uso de esas firmas tenían los 6 bits más bajos fijos, como el error que describe Ledger, pero ni el estudio ni Ledger vinculan esas claves con sus dispositivos. Los investigadores dicen que no usaron ni publicaron las claves.
 
 ## ¿Qué hago si tengo un Ledger con Bitcoin Taproot?
 
@@ -131,7 +135,7 @@ Como en [el incidente de 1Password](/noticia/1password-hackeo-github-datos-cuent
 
 ### ¿Qué versión de la app de Bitcoin de Ledger corrige la falla de Taproot?
 
-La 2.6.0. Hay que instalarla desde Ledger Wallet y, después, mover los fondos de las cuentas Taproot que enviaron bitcoin con una versión anterior.
+La 2.6.0, publicada el 12 de noviembre de 2026; en el Nano S original, la equivalente salió el 11 de diciembre. Hay que instalarla desde Ledger Wallet y, después, mover los fondos de las cuentas Taproot que enviaron bitcoin con una versión anterior.
 
 ### ¿Mi frase de recuperación de Ledger está comprometida?
 
