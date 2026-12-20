@@ -8,7 +8,7 @@ status: published
 category: gestion-contrasenas
 author: ian-poletti-lucero
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-20
 products: [1password-business]
 meta_title: "1Password hackeado: qué se llevaron y qué no"
 meta_description: "1Password confirmó que un atacante se llevó nombres, correos y datos de cuentas de una parte de sus clientes, pero no las bóvedas. Qué cambia y qué revisar."
@@ -17,6 +17,8 @@ meta_description: "1Password confirmó que un atacante se llevó nombres, correo
 **1Password**, uno de los gestores de contraseñas más conocidos para empresas, publicó el 25 de noviembre un [aviso sobre un incidente de seguridad](https://1password.com/blog/update-on-nov-2026-security-incident) en sus sistemas internos. Un atacante *"copied a limited amount of customer account information from a subset of our customers"*: nombres, correos y datos de las cuentas de una parte de los clientes. La empresa no dijo cuántos.
 
 Lo que no se llevó es lo que importa más. Según el aviso, el contenido de las bóvedas, las claves que las protegen, la contraseña de la cuenta y la Secret Key **no fueron alcanzados**: 1Password no guarda ni la contraseña ni la Secret Key, y las bóvedas se cifran con claves que solo tiene cada usuario. La empresa dice que los clientes **no necesitan cambiar nada en su cuenta**, y que las aplicaciones y los servicios funcionan con normalidad.
+
+**Actualización del 20 de diciembre:** 1Password publicó el 17 de diciembre su [análisis técnico](https://1password.com/blog/security-incident-technical-analysis-nov-2026) y su informe de causa raíz. El ataque empezó con una entrevista de trabajo falsa: un desarrollador corrió en su computadora personal una prueba de código con código malicioso, el atacante saltó por SSH a su computadora de trabajo y se llevó su token de GitHub. El 19 de noviembre etiquetó como versión un código sin revisar, que estuvo 24 minutos en producción. La empresa mantiene que las bóvedas no salieron, precisa que los datos son solo de la región de Estados Unidos y aclara que la fecha del último inicio de sesión dejó de registrarse en la tabla robada a principios de 2023. El detalle está en [la nota sobre cómo entró el atacante a 1Password](/noticia/hackeo-1password-entrevista-trabajo-falsa-github-24-minutos).
 
 ## ¿Cómo entraron a 1Password?
 
