@@ -8,7 +8,7 @@ status: published
 category: fundamentos-y-educacion
 author: ian-poletti-lucero
 published: 2026-10-31
-updated: 2026-10-31
+updated: 2026-12-21
 products: []
 meta_title: "Hackeo a Binance: 6.300 millones robados"
 meta_description: "El 29 de octubre robaron 6.300 millones de dólares de Binance, el mayor robo cripto registrado. Cómo entraron, quién fue y qué pasa con los saldos."
@@ -19,6 +19,8 @@ El 29 de octubre a las **20:05 UTC** empezaron a salir fondos de las billeteras 
 Binance dice que va a cubrir todas las pérdidas. Los retiros están suspendidos desde el incidente y los depósitos siguen funcionando. En su [tercera actualización](https://www.binance.com/en/support/announcement/detail/1fdf1f61559c401da0435895ffcccb62), publicada hoy a las 14:24 UTC, informó que ya repuso el **90%** de lo robado y que planea reabrir los retiros el **domingo 1 de noviembre**.
 
 TRM Labs y [Chainalysis](https://www.chainalysis.com/blog/binance-exploit-latest-findings-and-response/), dos firmas de análisis de blockchain, atribuyen el robo a **TraderTraitor**, el grupo de Corea del Norte que el FBI señaló por el caso Bybit. Y la entrada, según Binance, fue **la notebook comprometida de un ingeniero DevOps**. Es el perfil que [un aviso conjunto del FBI, CISA y el Tesoro de Estados Unidos](https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-108a) describe como blanco de ese grupo desde 2022.
+
+**Actualización del 21 de diciembre:** el robo ya tiene atribución oficial y causa raíz. El [Departamento de Justicia de Estados Unidos](https://www.justice.gov/opa/pr/justice-department-announces-actions-disrupt-north-koreas-massive-theft-cryptocurrency) informó el 12 de noviembre que lo cometieron *"members of the North Korean military, referred to by the FBI as 'TraderTraitor'"*, citó una alerta del FBI que atribuye el robo y dijo que ya se habían congelado más de 2.700 millones de dólares, 1.200 millones de ellos con orden judicial de decomiso o retención. Binance publicó el 3 de noviembre su [informe inicial](https://www.binance.com/en/blog/community/3229153443759566763): calcula el impacto en unos 6.340 millones, dice que congeló o interceptó unos 2.850 millones y que al 31 de octubre ya había repuesto el 98% de los activos afectados. La entrada fue una cadena. En junio, un ingeniero de billeteras bajó una instalación adulterada de Homebrew; Binance lo detectó y cambió su equipo, pero el atacante ya sabía quiénes trabajaban en esa área. En septiembre, otro ingeniero hizo dos entrevistas de trabajo con una empresa ficticia y bajó a su computadora de trabajo una "tarea" con malware que la protección de los equipos no detectó. El 20 de octubre, el atacante usó una herramienta interna de IA para tomar el control de otros dos ingenieros, y el 29 desplegó un contenedor con credenciales robadas. El 17 de diciembre, el FBI expuso CITA Lab, la empresa falsa con la que TraderTraitor hacía esas entrevistas, y según Bloomberg fue la que engañó al ingeniero de Binance. El detalle está en [la nota sobre CITA Lab](/noticia/cita-lab-empresa-falsa-corea-del-norte-entrevistas-fbi).
 
 ## ¿Cuánto se robó en el hackeo a Binance y en qué redes?
 
@@ -115,7 +117,7 @@ En las otras nueve redes no hubo nada parecido: los fondos salieron como transfe
 </svg>
 ```
 
-Las dos versiones encajan. Binance dice que no se filtraron claves, y TRM dice que lo que cayó fue el sistema que firma. Para mover fondos sin tener la clave alcanza con lograr que el sistema firme por vos. Binance todavía no publicó la causa raíz completa, y nadie explicó cómo se comprometió la notebook.
+Las dos versiones encajan. Binance dice que no se filtraron claves, y TRM dice que lo que cayó fue el sistema que firma. Para mover fondos sin tener la clave alcanza con lograr que el sistema firme por vos. Al 31 de octubre, Binance no había publicado la causa raíz ni explicado cómo se comprometió la notebook. Lo hizo el 3 de noviembre: la entrada fue una entrevista de trabajo falsa, como se detalla en la actualización al principio de esta nota.
 
 ## Por qué TRM Labs y Chainalysis señalan a TraderTraitor, de Corea del Norte
 
@@ -123,9 +125,9 @@ TRM atribuye el robo a TraderTraitor *"with high confidence"*, con inteligencia 
 
 Chainalysis llega al mismo nombre por otro camino: los fondos de Binance se mezclaron en cadena, en tiempo real, con los del robo a Bitget del mes pasado, que ya estaba atribuido a Corea del Norte. Lo anunció el 30 de octubre a las 04:30 UTC.
 
-No se encontró un comunicado del FBI que atribuya este robo. El FBI sí atribuyó el de Bybit: el 26 de febrero de 2025 dijo que Corea del Norte era responsable y llamó al grupo TraderTraitor.
+Cuando se publicó esta nota no había un comunicado del FBI sobre este robo. Llegó después: el Departamento de Justicia informó el 12 de noviembre que el FBI emitió una alerta que se lo atribuye a TraderTraitor. El FBI también había atribuido el de Bybit: el 26 de febrero de 2025 dijo que Corea del Norte era responsable y llamó al grupo TraderTraitor.
 
-El nombre viene del aviso AA22-108A, publicado en abril de 2022 por el FBI, CISA y el Tesoro. Describe cómo entra el grupo: mensajes masivos a empleados de empresas cripto, *"often working in system administration or software development/IT operations (DevOps)"*, que imitan una búsqueda laboral con sueldos altos. El objetivo es que la víctima instale una aplicación troyanizada. Binance no dijo cómo se comprometió la notebook de su ingeniero, pero el perfil coincide con el que el aviso describe.
+El nombre viene del aviso AA22-108A, publicado en abril de 2022 por el FBI, CISA y el Tesoro. Describe cómo entra el grupo: mensajes masivos a empleados de empresas cripto, *"often working in system administration or software development/IT operations (DevOps)"*, que imitan una búsqueda laboral con sueldos altos. El objetivo es que la víctima instale una aplicación troyanizada. El 3 de noviembre, Binance confirmó que la entrada fue exactamente eso: un ingeniero que hizo dos entrevistas con una empresa ficticia y bajó una "tarea" con malware.
 
 ## ¿Dónde está la plata robada a Binance?
 
@@ -228,7 +230,7 @@ Que la notebook de quien tiene acceso a producción es el activo más valioso de
 
 Los puntos 4 y 5 son además dos de los controles que [exigen las aseguradoras de ciberriesgo](/guia/ciberseguro-pyme-que-exigen-las-aseguradoras). Para empezar por lo básico sin presupuesto grande, está [la guía de ciberseguridad para PyMEs de la región](/guia/guia-ciberseguridad-pymes-latam-2026), y para los términos de esta nota, [el glosario](/guia/glosario-ciberseguridad-pymes).
 
-**Fuentes leídas:** los tres comunicados oficiales de Binance del 30 y el 31 de octubre, tomados de su sistema de anuncios y de su canal oficial; el informe de TRM Labs, con su corte de las 00:30 UTC del 30 de octubre; el informe de Chainalysis del 30 de octubre; el anuncio del FBI del 26 de febrero de 2025 sobre Bybit; y el aviso AA22-108A del FBI, CISA y el Tesoro. **Sin confirmar:** un comunicado del FBI sobre este robo, la causa raíz completa, cómo se comprometió la notebook y el saldo actual del fondo SAFU. **Direcciones del atacante:** quedan fuera de la nota; TRM y Chainalysis las tienen etiquetadas para los equipos de cumplimiento que necesitan bloquear depósitos.
+**Fuentes leídas:** los tres comunicados oficiales de Binance del 30 y el 31 de octubre, tomados de su sistema de anuncios y de su canal oficial; el informe de TRM Labs, con su corte de las 00:30 UTC del 30 de octubre; el informe de Chainalysis del 30 de octubre; el anuncio del FBI del 26 de febrero de 2025 sobre Bybit; y el aviso AA22-108A del FBI, CISA y el Tesoro. Para la actualización del 21 de diciembre: el informe inicial de Binance del 3 de noviembre, el comunicado del Departamento de Justicia del 12 de noviembre y el aviso del FBI sobre CITA Lab del 17 de diciembre. **Sin confirmar:** el texto de la alerta del FBI que atribuye el robo, que no pudimos abrir, el vínculo entre CITA Lab y Binance que informó Bloomberg, la causa raíz completa y el saldo actual del fondo SAFU. **Direcciones del atacante:** quedan fuera de la nota; TRM y Chainalysis las tienen etiquetadas para los equipos de cumplimiento que necesitan bloquear depósitos.
 
 ## Preguntas frecuentes sobre el hackeo a Binance
 
@@ -246,8 +248,8 @@ Binance planea reabrirlos por etapas el domingo 1 de noviembre de 2026. Los dep�
 
 ### ¿Quién está detrás del hackeo a Binance?
 
-TRM Labs y Chainalysis lo atribuyen a TraderTraitor, un grupo de Corea del Norte. TRM lo afirma con confianza alta; Chainalysis encontró los fondos mezclados con los del robo a Bitget, ya atribuido a ese país. No se encontró una atribución del FBI para este caso.
+TraderTraitor, un grupo de Corea del Norte. Primero lo dijeron TRM Labs y Chainalysis, y el 12 de noviembre el Departamento de Justicia de Estados Unidos informó que el FBI le atribuye el robo y que se congelaron más de 2.700 millones de dólares. Según Bloomberg, la empresa falsa CITA Lab, que el FBI expuso en diciembre, fue la que engañó al ingeniero de Binance.
 
 ### ¿Cómo entraron los atacantes a Binance?
 
-Según Binance, a través de la notebook comprometida de un ingeniero DevOps, que dio acceso a un contenedor desde donde se enviaron retiros no autorizados. Después agregó que hubo puntos de intrusión adicionales. TRM Labs ubica el compromiso en la infraestructura que firma las billeteras calientes. La causa raíz completa no se publicó.
+Por una entrevista de trabajo falsa. Según el informe que Binance publicó el 3 de noviembre, en septiembre un ingeniero hizo dos entrevistas con una empresa ficticia y bajó a su computadora de trabajo una tarea con malware. Desde ahí, el atacante usó una herramienta interna de IA para tomar el control de otros dos ingenieros, y el 29 de octubre desplegó un contenedor con credenciales robadas y usó el servicio interno que firma las transacciones de las billeteras calientes.
