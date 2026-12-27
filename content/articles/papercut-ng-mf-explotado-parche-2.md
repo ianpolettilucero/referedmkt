@@ -7,7 +7,7 @@ status: published
 category: hostings-y-cloud
 author: ian-poletti-lucero
 published: 2026-08-29
-updated: 2026-09-13
+updated: 2026-12-27
 products:
   - acronis-cyber-protect
   - veeam-data-platform
@@ -18,6 +18,8 @@ meta_description: "PaperCut publicó las versiones 26.0.5, 25.0.13 y 24.1.10, qu
 ---
 
 PaperCut publicó el 27 de agosto un aviso urgente por explotación activa de su servidor de administración de impresión, y lo dice sin rodeos: *"We are aware of confirmed customer incidents and are treating this matter with the highest priority."* Hay incidentes confirmados en clientes.
+
+> **Actualización del 27 de diciembre de 2026.** PaperCut avisó el 24 de diciembre de nuevas fallas, distintas de las de esta nota, que ya se explotan contra servidores expuestos a internet y todavía no tienen parche. La corrección llega con **26.0.8 y 25.0.15** el 28 de diciembre a las 23:00 UTC, y las versiones 24 y anteriores no la van a recibir. Las versiones que recomienda esta nota ya no alcanzan. Qué hacer hasta entonces está en [la nota sobre las fallas sin parche de PaperCut NG/MF](/noticia/papercut-ng-mf-fallas-sin-parche-explotadas-28-diciembre).
 
 > **Actualización del 13 de septiembre de 2026.** Desde que se publicó esta nota cambiaron las dos cosas que definen qué hacer. PaperCut publicó el 10 de septiembre las versiones de mantenimiento **26.0.5, 25.0.13 y 24.1.10**, que pasaron por el proceso de QA completo y **reemplazan a los tres parches de emergencia** de agosto: si tenés Release 1 o Release 2, actualizá ahora; si tenés Release 3, ya estás cubierto contra estas dos fallas y podés programar la actualización como una tarea normal. Y CISA agregó las dos fallas a su catálogo de explotación activa el **31 de agosto**, con plazo al **14 de septiembre** para los organismos federales de Estados Unidos. El resto de la nota conserva la cronología de agosto, porque explica por qué hubo tres parches en cinco días y por qué importa cuál tenés instalado.
 
