@@ -1,26 +1,40 @@
 ---
-title: "PaperCut NG/MF: fallas sin parche ya explotadas, y la corrección llega el 28 de diciembre"
-subtitle: PaperCut avisó que hay ataques dirigidos contra servidores NG y MF expuestos a internet, con cadenas de fallas que todavía no tienen parche. Las versiones 26.0.8 y 25.0.15 salen el 28 de diciembre a las 23:00 UTC. Hasta entonces, la única defensa es sacar el servidor de internet.
-excerpt: PaperCut NG/MF tiene fallas sin parche ya explotadas. La corrección sale el 28 de diciembre. Qué cortar hoy, qué revisar y por qué la de diciembre no alcanza.
+title: "PaperCut NG/MF CVE-2026-160619: siete fallas, ya explotadas, corregidas en 26.0.8 y 25.0.15"
+subtitle: PaperCut avisó el 24 de diciembre de ataques dirigidos contra servidores NG y MF expuestos a internet, y el 28 publicó las versiones 26.0.8 y 25.0.15, que corrigen siete fallas. Los ataques encadenaban hasta cuatro para ejecutar código. Las versiones 24 y anteriores no tienen corrección.
+excerpt: PaperCut NG/MF corrigió en 26.0.8 y 25.0.15 siete fallas que se encadenaban en ataques reales. Qué versión instalar, qué revisar y qué cambia al actualizar.
 type: news
 status: published
 category: hostings-y-cloud
 author: ian-poletti-lucero
 published: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 products: []
-meta_title: "PaperCut NG/MF: ataques antes del parche del 28"
-meta_description: "PaperCut NG/MF tiene fallas sin parche ya explotadas. La corrección sale el 28 de diciembre. Qué cortar hoy, qué revisar y por qué la de diciembre no alcanza."
+meta_title: "PaperCut NG/MF CVE-2026-160619: ya explotada"
+meta_description: "PaperCut NG/MF corrigió en 26.0.8 y 25.0.15 siete fallas que se encadenaban en ataques reales. Qué versión instalar, qué revisar y qué cambia al actualizar."
 ---
 
 **PaperCut** publicó el 24 de diciembre un [aviso anticipado](https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/) para **PaperCut NG y MF**, su software de gestión de impresión que se instala en un servidor propio. La empresa dice que recibió informes confidenciales de grupos de inteligencia y del laboratorio de seguridad de **Anthropic** sobre ataques de varios pasos generados con IA contra el producto, y que sabe de *"targeted exploitation of servers that can be reached from the internet"*. Las fallas no tienen parche todavía.
 
 La corrección llega con **PaperCut NG/MF 26.0.8 y 25.0.15**, el **lunes 28 de diciembre a las 23:00 UTC**: las 20:00 en Buenos Aires y Santiago, las 17:00 en Ciudad de México. Son 4 días después del aviso, y unas 114 horas en total sin parche. Hasta entonces, la recomendación del fabricante es una sola: **sacar el servidor de internet**. PaperCut cree que el ataque está *"deliberately timed"* para aprovechar las vacaciones de fin de año, cuando hay poca gente mirando.
 
+**Actualización del 29 de diciembre:** PaperCut publicó 26.0.8 y 25.0.15 a la hora anunciada, con un [boletín de seguridad](https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/) que confirma lo que no podía decir antes: hubo ataques dirigidos contra servidores expuestos, y *"combining several vulnerabilities can let an attacker run code remotely on the Application Server"*. Los ataques encadenaban **hasta cuatro fallas**. El boletín lista siete, y las dos más graves tienen 9,2 en CVSS 4.0, según PaperCut: **CVE-2026-160619**, una deserialización de Java en la integración con equipos de PaperCut MF que permite ejecutar código sin iniciar sesión si el atacante logra escribir un archivo en un lugar sensible, y **CVE-2026-160620**, que permite registrar un usuario cuyo nombre, normalizado, coincide con el de un administrador. Afecta a todas las versiones de NG y MF en Windows, Linux y macOS. Si bloqueaste el acceso desde internet, PaperCut pide mantenerlo bloqueado mientras actualizás, y revisar antes [la lista de cambios de la actualización](https://www.papercut.com/kb/Main/26-0-8-upgrade-checklist/), porque algunas correcciones cambian cómo funcionan ciertas funciones.
+
+| CVE | Qué es | CVSS 4.0 (PaperCut) |
+|---|---|---|
+| CVE-2026-160619 | Ejecución de código por deserialización de Java en PaperCut MF | 9,2 |
+| CVE-2026-160620 | Escalada a administrador por el manejo de Unicode en los nombres de usuario | 9,2 |
+| CVE-2026-160621 | Scripts de conversión de número de tarjeta sin lista de permitidos, en instalaciones que vienen de antes de 22.1.1 | 7,5 |
+| CVE-2026-160616 | Una API externa deja cambiar configuración a usuarios sin privilegios | 7,1 |
+| CVE-2026-160617 | Una API externa de PaperCut MF deja leer valores sensibles de configuración | 7,1 |
+| CVE-2026-150054 | Tokens predecibles en la Release Station | 6,3 |
+| CVE-2026-160618 | Validación insuficiente de la carpeta de destino de escaneos | 5,9 |
+
+Dos de las siete tienen el crédito del equipo de amenazas de Anthropic, con ayuda de Claude; tres, del investigador Aharon Shuvax, y una, de Ismail Kamran, de Echo Secure. PaperCut dice que salieron del análisis de *"a small number of public facing PaperCut server attacks"*, de la ayuda de Anthropic y del análisis de la empresa Attack Delta. Si administrás varias instalaciones, PaperCut recomienda empezar por las que están o estuvieron expuestas a internet.
+
 | Si tenés | Qué hacer |
 |---|---|
-| PaperCut NG o MF accesible desde internet | Bloquear hoy todo acceso entrante en el firewall, incluido el que pasa por un proxy inverso, y revisar los indicadores |
-| PaperCut NG o MF 26.0.7 o 25.0.14, las versiones del 10 de diciembre | Actualizar igual el 28: no incluyen esta corrección |
+| PaperCut NG o MF accesible desde internet | Mantener bloqueado el acceso entrante, instalar 26.0.8 o 25.0.15 y revisar los indicadores |
+| PaperCut NG o MF 26.0.7 o 25.0.14, las versiones del 10 de diciembre | Instalar 26.0.8 o 25.0.15: no incluyen esta corrección |
 | PaperCut NG o MF 24 o anterior | Pasar a la 26 cuanto antes: PaperCut no va a llevar el arreglo a esas versiones |
 | PaperCut Hive, Pocket, Mobility Print o Print Deploy | Nada: PaperCut dice que no están afectados |
 
@@ -144,17 +158,17 @@ Quien tiene NG o MF solo en la red interna no puede ignorarlo: el riesgo es meno
 
 ## Preguntas frecuentes sobre las fallas sin parche de PaperCut NG/MF
 
-### ¿Cuándo sale el parche de PaperCut NG/MF?
+### ¿Qué versión de PaperCut corrige CVE-2026-160619?
 
-El lunes 28 de diciembre de 2026 a las 23:00 UTC, que en Australia, donde está PaperCut, ya es martes 29 a las 10:00. Son las versiones 26.0.8 y 25.0.15, y se instalan desde la función de buscar actualizaciones del producto.
+PaperCut NG/MF 26.0.8 y 25.0.15, publicadas el lunes 28 de diciembre de 2026 a las 23:00 UTC, que en Australia, donde está PaperCut, ya era martes 29 a las 10:00. Se instalan desde Acerca de > Información de versión > Buscar actualizaciones, en la interfaz de administración. Las versiones 24 y anteriores no tienen corrección: hay que pasar a 26.0.8.
 
 ### ¿Qué CVE tienen las fallas de PaperCut?
 
-Todavía no se publicaron. PaperCut dice que la cadena encadena varios CVE y que los va a publicar en un boletín junto con la versión corregida, más otros que encontró en su revisión interna.
+Siete, según el boletín del 29 de diciembre: CVE-2026-160619 y CVE-2026-160620, con 9,2 en CVSS 4.0; CVE-2026-160621, con 7,5; CVE-2026-160616 y CVE-2026-160617, con 7,1; CVE-2026-150054, con 6,3; y CVE-2026-160618, con 5,9. Los puntajes son de PaperCut. Los ataques encadenaban hasta cuatro de ellas para ejecutar código en el servidor.
 
 ### ¿Instalé 26.0.7 o 25.0.14. Estoy protegido?
 
-No contra esto. Esas versiones, del 10 de diciembre, corrigen otras fallas. Hasta el 28, si el servidor se ve desde internet, hay que cortar ese acceso, y después actualizar a 26.0.8 o 25.0.15.
+No contra esto. Esas versiones, del 10 de diciembre, corrigen otras fallas. Hay que instalar 26.0.8 o 25.0.15, disponibles desde el 28 de diciembre, y mantener cortado el acceso desde internet mientras tanto.
 
 ### ¿Un proxy inverso protege mi servidor PaperCut?
 
