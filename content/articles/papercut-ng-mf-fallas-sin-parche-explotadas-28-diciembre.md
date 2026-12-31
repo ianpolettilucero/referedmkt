@@ -7,7 +7,7 @@ status: published
 category: hostings-y-cloud
 author: ian-poletti-lucero
 published: 2026-12-27
-updated: 2026-12-29
+updated: 2026-12-31
 products: []
 meta_title: "PaperCut NG/MF CVE-2026-160619: ya explotada"
 meta_description: "PaperCut NG/MF corrigió en 26.0.8 y 25.0.15 siete fallas que se encadenaban en ataques reales. Qué versión instalar, qué revisar y qué cambia al actualizar."
@@ -31,10 +31,13 @@ La corrección llega con **PaperCut NG/MF 26.0.8 y 25.0.15**, el **lunes 28 de d
 
 Dos de las siete tienen el crédito del equipo de amenazas de Anthropic, con ayuda de Claude; tres, del investigador Aharon Shuvax, y una, de Ismail Kamran, de Echo Secure. PaperCut dice que salieron del análisis de *"a small number of public facing PaperCut server attacks"*, de la ayuda de Anthropic y del análisis de la empresa Attack Delta. Si administrás varias instalaciones, PaperCut recomienda empezar por las que están o estuvieron expuestas a internet.
 
+**Actualización del 31 de diciembre:** CISA sumó el 30 de diciembre cuatro fallas de PaperCut NG/MF a su [catálogo de vulnerabilidades explotadas](https://www.cisa.gov/known-exploited-vulnerabilities-catalog). CVE-2026-160619 y [CVE-2026-94182](https://nvd.nist.gov/vuln/detail/CVE-2026-94182) tienen plazo de 3 días para las agencias federales de Estados Unidos, hasta el 2 de enero, con triaje forense; CVE-2026-160616 y CVE-2026-160618, hasta el 13 de enero. La novedad es CVE-2026-94182, que no está entre las siete del 29: es del boletín del 10 de diciembre, donde PaperCut le pone **9,3 en CVSS 4.0**; NVD le pone 9,8 en CVSS 3.1. Sin iniciar sesión, alguien que llegue por red al Application Server puede obtener un token válido de la interfaz XML-RPC de la Release Station y, con él, listar usuarios y leer sus datos, cambiar el PIN de las tarjetas, crear usuarios internos, manejar trabajos de impresión e intentar adivinar contraseñas del directorio conectado. Afecta aunque no uses Release Stations. La corrigen 26.0.7, del 23 de noviembre, y 25.0.14, del 8 de diciembre, pero ese boletín pedía además dos cambios de configuración: poner en `auth.release-station.allowed-addresses` las direcciones de las Release Stations, o `127.0.0.1` si no hay ninguna, y agregar `security.release-station.legacy-authentication-enabled=N` en `server/security.properties`. Según [la lista de cambios de 26.0.8](https://www.papercut.com/kb/Main/26-0-8-upgrade-checklist/), desde 26.0.8 y 25.0.15 ese endurecimiento viene activado por defecto. El boletín del 10 de diciembre todavía dice que PaperCut no sabe de ataques contra esas fallas.
+
 | Si tenés | Qué hacer |
 |---|---|
 | PaperCut NG o MF accesible desde internet | Mantener bloqueado el acceso entrante, instalar 26.0.8 o 25.0.15 y revisar los indicadores |
-| PaperCut NG o MF 26.0.7 o 25.0.14, las versiones del 10 de diciembre | Instalar 26.0.8 o 25.0.15: no incluyen esta corrección |
+| PaperCut NG o MF anterior a 26.0.7 o 25.0.14 | Instalar 26.0.8 o 25.0.15: corrige también CVE-2026-94182, que CISA da por explotada |
+| PaperCut NG o MF 26.0.7 o 25.0.14, las del boletín del 10 de diciembre | Instalar 26.0.8 o 25.0.15: no incluyen esta corrección |
 | PaperCut NG o MF 24 o anterior | Pasar a la 26 cuanto antes: PaperCut no va a llevar el arreglo a esas versiones |
 | PaperCut Hive, Pocket, Mobility Print o Print Deploy | Nada: PaperCut dice que no están afectados |
 
@@ -81,7 +84,7 @@ El motivo del aviso anticipado es la segunda barra. Según PaperCut, la industri
 
 ## ¿Por qué la versión de diciembre de PaperCut no alcanza?
 
-Porque son fallas distintas. El [boletín del 10 de diciembre](https://www.papercut.com/kb/Main/security-bulletin-dec-2026/), publicado 14 días antes del aviso, corrigió ocho fallas en 26.0.7 y 25.0.14, y en ese momento PaperCut dijo que no sabía de ataques contra ninguna. La cadena que se explota ahora no está en esas versiones. PaperCut lo responde en su lista de preguntas: quien acaba de instalar 26.0.7 o 25.0.14 tiene que volver a actualizar.
+Porque son fallas distintas. El [boletín del 10 de diciembre](https://www.papercut.com/kb/Main/security-bulletin-dec-2026/), publicado 14 días antes del aviso, corrigió ocho fallas en 26.0.7 y 25.0.14, y en ese momento PaperCut dijo que no sabía de ataques contra ninguna. Desde el 30 de diciembre, una de esas ocho, CVE-2026-94182, figura como explotada en el catálogo de CISA. La cadena que se explota ahora no está en esas versiones. PaperCut lo responde en su lista de preguntas: quien acaba de instalar 26.0.7 o 25.0.14 tiene que volver a actualizar.
 
 Para las versiones **24 y anteriores** no habrá corrección. PaperCut dice que no es *"technically feasible"* llevarla atrás, y que el camino es pasar a la 26 y después instalar la versión del 28.
 
@@ -98,14 +101,14 @@ Tres respuestas del aviso que cortan discusiones:
 Si PaperCut no está en internet, el riesgo es menor pero no cero: alguien de adentro puede llegar al servidor. PaperCut pide tratarlo como prioridad si la red la comparten estudiantes, invitados o equipos no administrados, que es el caso típico de una escuela o una universidad.
 
 ```svg
-<svg viewBox="0 0 680 366" role="img" aria-label="Qué protege un servidor PaperCut NG o MF hasta el parche del 28 de diciembre y qué no, según PaperCut. No protege: un proxy inverso, si desde internet se llega a PaperCut a través de él; esconder la dirección o cambiar el puerto; no usar algunas funciones; haber instalado 26.0.7 o 25.0.14, las versiones del 10 de diciembre; ni quedarse en la versión 24 o anterior, que no va a recibir la corrección. Sí protege: bloquear en el firewall todo acceso entrante desde internet; dar acceso remoto por VPN; instalar 26.0.8 o 25.0.15 apenas salgan; y, si hay indicios de intrusión, borrar y reconstruir el servidor con un backup limpio. La marca roja señala lo que no protege.">
+<svg viewBox="0 0 680 366" role="img" aria-label="Qué protege un servidor PaperCut NG o MF hasta el parche del 28 de diciembre y qué no, según PaperCut. No protege: un proxy inverso, si desde internet se llega a PaperCut a través de él; esconder la dirección o cambiar el puerto; no usar algunas funciones; haber instalado 26.0.7 o 25.0.14, las del boletín del 10 de diciembre; ni quedarse en la versión 24 o anterior, que no va a recibir la corrección. Sí protege: bloquear en el firewall todo acceso entrante desde internet; dar acceso remoto por VPN; instalar 26.0.8 o 25.0.15 apenas salgan; y, si hay indicios de intrusión, borrar y reconstruir el servidor con un backup limpio. La marca roja señala lo que no protege.">
   <text x="20" y="24" class="ch-title" font-size="13" font-weight="650" fill="currentColor">PaperCut NG/MF hasta el parche: lo que protege y lo que no</text>
   <text x="20" y="43" class="ch-sub" font-size="11" fill="currentColor" opacity="0.8">Según el aviso de PaperCut. El rojo marca lo que muchos creen que alcanza.</text>
-  <rect x="16" y="58" width="648" height="124" rx="8" class="ch-box-hi ch-mark" fill="none" stroke="#e23a3a" stroke-width="1.5"><title>No protege: Un proxy inverso, si desde internet se llega a PaperCut a través de él. Esconder la dirección o cambiar el puerto. Tampoco no usar algunas funciones. Haber instalado 26.0.7 o 25.0.14, las versiones del 10 de diciembre. Quedarse en la versión 24 o anterior: no va a recibir la corrección.</title></rect>
+  <rect x="16" y="58" width="648" height="124" rx="8" class="ch-box-hi ch-mark" fill="none" stroke="#e23a3a" stroke-width="1.5"><title>No protege: Un proxy inverso, si desde internet se llega a PaperCut a través de él. Esconder la dirección o cambiar el puerto. Tampoco no usar algunas funciones. Haber instalado 26.0.7 o 25.0.14, las del boletín del 10 de diciembre. Quedarse en la versión 24 o anterior: no va a recibir la corrección.</title></rect>
   <text x="32" y="82" class="ch-strong" font-size="11.5" font-weight="600" fill="currentColor">No protege</text>
   <text x="32" y="104" class="ch-label" font-size="10.5" fill="currentColor" opacity="0.8">Un proxy inverso, si desde internet se llega a PaperCut a través de él.</text>
   <text x="32" y="123" class="ch-label" font-size="10.5" fill="currentColor" opacity="0.8">Esconder la dirección o cambiar el puerto. Tampoco no usar algunas funciones.</text>
-  <text x="32" y="142" class="ch-label" font-size="10.5" fill="currentColor" opacity="0.8">Haber instalado 26.0.7 o 25.0.14, las versiones del 10 de diciembre.</text>
+  <text x="32" y="142" class="ch-label" font-size="10.5" fill="currentColor" opacity="0.8">Haber instalado 26.0.7 o 25.0.14, las del boletín del 10 de diciembre.</text>
   <text x="32" y="161" class="ch-label" font-size="10.5" fill="currentColor" opacity="0.8">Quedarse en la versión 24 o anterior: no va a recibir la corrección.</text>
   <text x="340" y="200" class="ch-label" font-size="14" text-anchor="middle" fill="currentColor" opacity="0.8">↓</text>
   <rect x="16" y="210" width="648" height="124" rx="8" class="ch-box ch-mark" fill="none" stroke="currentColor" stroke-opacity="0.4"><title>Protege: Bloquear en el firewall todo acceso entrante desde internet, ya. Dar acceso remoto por VPN, sin publicar el servidor. Instalar 26.0.8 o 25.0.15 apenas salgan, el 28 a las 23:00 UTC. Si hay indicios de intrusión: borrar y reconstruir con un backup limpio.</title></rect>
@@ -168,7 +171,7 @@ Siete, según el boletín del 29 de diciembre: CVE-2026-160619 y CVE-2026-160620
 
 ### ¿Instalé 26.0.7 o 25.0.14. Estoy protegido?
 
-No contra esto. Esas versiones, del 10 de diciembre, corrigen otras fallas. Hay que instalar 26.0.8 o 25.0.15, disponibles desde el 28 de diciembre, y mantener cortado el acceso desde internet mientras tanto.
+No contra esto. Esas versiones, las del boletín del 10 de diciembre, corrigen otras fallas, entre ellas CVE-2026-94182, que CISA sumó a su catálogo el 30. Hay que instalar 26.0.8 o 25.0.15, disponibles desde el 28 de diciembre, y mantener cortado el acceso desde internet mientras tanto.
 
 ### ¿Un proxy inverso protege mi servidor PaperCut?
 
